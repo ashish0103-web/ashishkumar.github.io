@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashish Kumar — Operations Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --navy-light: #1e3a5f;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --white: #f4f1eb;
+    --grey: #94a3b8;
+    --accent: #4a9eff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px;
+    background: rgba(10, 22, 40, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--grey); text-decoration: none;
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,158,255,0.05) 0%, transparent 70%);
+  }
+  .hero-content { max-width: 700px; position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 18px; border-radius: 2px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 80px);
+    font-weight: 900; line-height: 1.05;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease 0.15s both;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-desc {
+    font-size: 17px; line-height: 1.8;
+    color: var(--grey); max-width: 540px;
+    margin-bottom: 44px;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .hero-ctas {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s ease 0.45s both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 14px 32px; border-radius: 2px;
+    font-size: 13px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1px solid rgba(201,168,76,0.4); color: var(--gold);
+    padding: 14px 32px; border-radius: 2px;
+    font-size: 13px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 40px 60px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px; font-weight: 900;
+    color: var(--gold); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--grey);
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px); font-weight: 700;
+    line-height: 1.2; margin-bottom: 60px;
+  }
+  .section-title span { color: var(--gold); }
+
+  /* ABOUT */
+  .about { background: var(--navy); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .about-text p {
+    font-size: 16px; line-height: 1.9; color: var(--grey);
+    margin-bottom: 20px;
+  }
+  .about-text p strong { color: var(--white); }
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .skill-tag {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 16px; border-radius: 2px;
+    font-size: 13px; color: var(--white);
+    transition: all 0.3s;
+  }
+  .skill-tag:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+    transform: translateX(4px);
+  }
+
+  /* EXPERIENCE */
+  .experience { background: var(--navy-mid); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 20px; top: 0; bottom: 0;
+    width: 1px; background: rgba(201,168,76,0.2);
+  }
+  .timeline-item {
+    padding-left: 64px; margin-bottom: 56px; position: relative;
+  }
+  .timeline-dot {
+    position: absolute; left: 12px; top: 6px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--navy-mid);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+  .timeline-period {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .timeline-company {
+    font-size: 14px; color: var(--accent);
+    margin-bottom: 16px; font-weight: 500;
+  }
+  .timeline-points { list-style: none; }
+  .timeline-points li {
+    font-size: 14px; color: var(--grey); line-height: 1.7;
+    padding: 4px 0 4px 20px; position: relative;
+  }
+  .timeline-points li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--gold); font-size: 12px;
+  }
+
+  /* ACHIEVEMENTS */
+  .achievements { background: var(--navy); }
+  .achievements-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .achievement-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-top: 3px solid var(--gold);
+    padding: 36px 28px;
+    transition: all 0.3s;
+  }
+  .achievement-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,168,76,0.4);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .achievement-icon { font-size: 32px; margin-bottom: 16px; }
+  .achievement-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px; font-weight: 900;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .achievement-title {
+    font-size: 15px; font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .achievement-desc { font-size: 13px; color: var(--grey); line-height: 1.6; }
+
+  /* CERTIFICATIONS */
+  .certifications { background: var(--navy-mid); }
+  .certs-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .cert-card {
+    display: flex; align-items: center; gap: 20px;
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 24px 28px; border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .cert-card:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.4);
+  }
+  .cert-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .cert-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .cert-org { font-size: 12px; color: var(--gold); }
+
+  /* TOOLS */
+  .tools { background: var(--navy); }
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .tool-item {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 24px 20px; text-align: center;
+    transition: all 0.3s;
+  }
+  .tool-item:hover {
+    border-color: rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.05);
+    transform: translateY(-4px);
+  }
+  .tool-icon { font-size: 28px; margin-bottom: 10px; }
+  .tool-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .tool-level { font-size: 11px; color: var(--gold); letter-spacing: 1px; }
+
+  /* CONTACT */
+  .contact {
+    background: var(--navy-mid);
+    text-align: center;
+  }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-desc {
+    font-size: 17px; color: var(--grey); line-height: 1.8;
+    margin-bottom: 48px;
+  }
+  .contact-links {
+    display: flex; justify-content: center; gap: 20px;
+    flex-wrap: wrap; margin-bottom: 48px;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--white); text-decoration: none;
+    padding: 14px 24px; border-radius: 2px;
+    font-size: 14px; transition: all 0.3s;
+  }
+  .contact-link:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .footer-line {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 32px;
+    font-size: 13px; color: var(--grey);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* DIVIDER */
+  .gold-divider {
+    width: 60px; height: 2px;
+    background: var(--gold); margin-bottom: 48px;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 70px 24px; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); padding: 32px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .achievements-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AK</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Available for New Opportunities</div>
+    <h1>Ashish<br><span>Kumar</span></h1>
+    <p class="hero-desc">Operations Manager with 10+ years of experience leading contact center teams, driving service excellence, and delivering measurable outcomes across e-commerce and customer service domains.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn-secondary">View Experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-number">10+</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">50+</div>
+    <div class="stat-label">Team Size Managed</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">95%</div>
+    <div class="stat-label">SLA Compliance</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">25%</div>
+    <div class="stat-label">Escalation Reduction</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About Me</div>
+  <div class="gold-divider"></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Results-driven <strong>Operations Manager</strong> with a decade of experience leading large contact center teams across e-commerce and customer service domains.</p>
+      <p>Proven ability to own <strong>end-to-end floor operations</strong> — managing Team Leaders, SMEs, and QA — while delivering Service Level, AHT, FCR, CSAT/NPS, and Quality targets consistently.</p>
+      <p>Skilled in <strong>RCA-driven performance management</strong>, MIS & dashboards, workforce governance, and cross-functional stakeholder communication. Certified in Generative AI and Lean Six Sigma Yellow Belt.</p>
+      <p>Passionate about building a culture of <strong>Accountability, Ownership, and Outcomes</strong> with a strong coaching ethos.</p>
+    </div>
+    <div class="reveal">
+      <div class="section-title" style="font-size: 24px; margin-bottom: 24px;">Core <span>Competencies</span></div>
+      <div class="skills-grid">
+        <div class="skill-tag">Service Delivery</div>
+        <div class="skill-tag">Floor Leadership</div>
+        <div class="skill-tag">People Coaching</div>
+        <div class="skill-tag">Quality Oversight</div>
+        <div class="skill-tag">MIS & Dashboards</div>
+        <div class="skill-tag">Root Cause Analysis</div>
+        <div class="skill-tag">Workforce Planning</div>
+        <div class="skill-tag">Lean / Six Sigma</div>
+        <div class="skill-tag">Escalation Mgmt</div>
+        <div class="skill-tag">Stakeholder Mgmt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">Career Journey</div>
+  <div class="section-title">Professional <span>Experience</span></div>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jul 2025 – Dec 2025</div>
+      <div class="timeline-role">Assistant Operations Manager</div>
+      <div class="timeline-company">Virtuoso Professional Services LLP · Noida</div>
+      <ul class="timeline-points">
+        <li>Owned daily floor operations across multiple pods managing TLs, SMEs, and QA</li>
+        <li>Implemented Power BI dashboards covering SLA, AHT, FCR, CSAT, QA, Attrition & VoC</li>
+        <li>Led escalation management with structured root-cause prevention</li>
+        <li>Championed automation opportunities in reporting and QA sampling</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Sep 2022 – Oct 2024</div>
+      <div class="timeline-role">Assistant Manager – Operations</div>
+      <div class="timeline-company">Webhelp Enterprise · Gurugram</div>
+      <ul class="timeline-points">
+        <li>Managed 50+ CSRs across e-commerce and seller support</li>
+        <li>Improved team CSAT scores by 18% through quality audits & coaching frameworks</li>
+        <li>Reduced escalations by 25% via structured RCA and action plans</li>
+        <li>Reduced average handle time by 15% using Lean Six Sigma methodologies</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Apr 2021 – Dec 2022</div>
+      <div class="timeline-role">Team Leader – Operations</div>
+      <div class="timeline-company">Tech Mahindra · Noida</div>
+      <ul class="timeline-points">
+        <li>Supervised 30+ agents supporting Amazon Seller Support</li>
+        <li>Achieved 95%+ SLA compliance consistently</li>
+        <li>Reduced ticket backlog by 30% through RCA and preventive controls</li>
+        <li>Mentored team members resulting in 5 internal promotions</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Nov 2019 – Jan 2021</div>
+      <div class="timeline-role">Team Leader – Operations</div>
+      <div class="timeline-company">Concentrix · Gurugram</div>
+      <ul class="timeline-points">
+        <li>Led 25+ advisors handling inbound/outbound interactions</li>
+        <li>Achieved NPS improvement of 20+ points through enhanced engagement strategies</li>
+        <li>Implemented real-time monitoring and quality assurance frameworks</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Sep 2015 – Nov 2019</div>
+      <div class="timeline-role">Senior Advisor</div>
+      <div class="timeline-company">Concentrix · Gurugram</div>
+      <ul class="timeline-points">
+        <li>Sustained 98% quality score across phone, email, and chat channels</li>
+        <li>Top performer for 3 consecutive years exceeding CSAT and productivity targets</li>
+        <li>Trained 15+ new hires on systems, processes, and customer engagement</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+  <div class="section-label">Impact & Results</div>
+  <div class="section-title">Key <span>Achievements</span></div>
+  <div class="achievements-grid">
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">📈</div>
+      <div class="achievement-number">18%</div>
+      <div class="achievement-title">CSAT Score Improvement</div>
+      <div class="achievement-desc">Improved team CSAT scores through targeted quality audits, structured coaching frameworks, and process optimization at Webhelp Enterprise.</div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🎯</div>
+      <div class="achievement-number">25%</div>
+      <div class="achievement-title">Escalation Reduction</div>
+      <div class="achievement-desc">Ran root cause analysis on performance gaps and converted findings into action plans with clear owners, timelines, and measurable outcomes.</div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">⚡</div>
+      <div class="achievement-number">15%</div>
+      <div class="achievement-title">AHT Reduction</div>
+      <div class="achievement-desc">Applied Lean Six Sigma methodologies in cross-functional CI projects, reducing average handle time and minimizing rework and repeat contacts.</div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🏆</div>
+      <div class="achievement-number">95%+</div>
+      <div class="achievement-title">SLA Compliance</div>
+      <div class="achievement-desc">Achieved 95%+ SLA compliance consistently at Tech Mahindra through real-time floor management and proactive intervention.</div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">⭐</div>
+      <div class="achievement-number">20+</div>
+      <div class="achievement-title">NPS Points Improvement</div>
+      <div class="achievement-desc">Improved NPS by 20+ points at Concentrix through enhanced customer engagement strategies and quality assurance frameworks.</div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">👥</div>
+      <div class="achievement-number">5</div>
+      <div class="achievement-title">Internal Promotions</div>
+      <div class="achievement-desc">Mentored and coached team members at Tech Mahindra resulting in 5 internal promotions through structured IDPs and performance coaching.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certifications" id="certifications">
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certifications & <span>Education</span></div>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <div class="cert-name">Generative AI Foundation</div>
+        <div class="cert-org">Certified Professional</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">⚙️</div>
+      <div>
+        <div class="cert-name">Lean Six Sigma Yellow Belt</div>
+        <div class="cert-org">Process Improvement Certified</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">📊</div>
+      <div>
+        <div class="cert-name">Power BI Micro-Certification</div>
+        <div class="cert-org">Data Visualization</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">Business Analytics Program</div>
+        <div class="cert-org">Corizo · in association with IIT Bombay</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🏫</div>
+      <div>
+        <div class="cert-name">Bachelor of Business Administration</div>
+        <div class="cert-org">Arunodaya Degree & PG College · 2017–2020</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">📈</div>
+      <div>
+        <div class="cert-name">Walmart Sales Data Analysis</div>
+        <div class="cert-org">Business Analytics Capstone · Corizo · Apr 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools">
+  <div class="section-label">Tech Stack</div>
+  <div class="section-title">Tools & <span>Platforms</span></div>
+  <div class="tools-grid">
+    <div class="tool-item reveal">
+      <div class="tool-icon">📊</div>
+      <div class="tool-name">Power BI</div>
+      <div class="tool-level">Advanced</div>
+    </div>
+    <div class="tool-item reveal">
+      <div class="tool-icon">☁️</div>
+      <div class="tool-name">Salesforce</div>
+      <div class="tool-level">Proficient</div>
+    </div>
+    <div class="tool-item reveal">
+      <div class="tool-icon">🎫</div>
+      <div class="tool-name">Freshdesk</div>
+      <div class="tool-level">Proficient</div>
+    </div>
+    <div class="tool-item reveal">
+      <div class="tool-icon">📋</div>
+      <div class="tool-name">MS Excel</div>
+      <div class="tool-level">Advanced</div>
+    </div>
+    <div class="tool-item reveal">
+      <div class="tool-icon">📝</div>
+      <div class="tool-name">MS Word</div>
+      <div class="tool-level">Advanced</div>
+    </div>
+    <div class="tool-item reveal">
+      <div class="tool-icon">🤖</div>
+      <div class="tool-name">Generative AI</div>
+      <div class="tool-level">Certified</div>
+    </div>
+    <div class="tool-item reveal">
+      <div class="tool-icon">⚙️</div>
+      <div class="tool-name">Lean Six Sigma</div>
+      <div class="tool-level">Yellow Belt</div>
+    </div>
+    <div class="tool-item reveal">
+      <div class="tool-icon">📌</div>
+      <div class="tool-name">WFM Tools</div>
+      <div class="tool-level">Experienced</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Let's Connect</div>
+    <div class="section-title">Get In <span>Touch</span></div>
+    <p class="contact-desc">I'm currently open to new opportunities in Operations Management, Client Services, and Service Delivery Leadership. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:ashish.rockstar120@gmail.com" class="contact-link">
+        <span>✉️</span> ashish.rockstar120@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/ashishkumar-48915199" target="_blank" class="contact-link">
+        <span>💼</span> LinkedIn Profile
+      </a>
+      <a href="#" class="contact-link">
+        <span>📍</span> New Delhi, India
+      </a>
+    </div>
+    <div class="footer-line">
+      © 2026 Ashish Kumar · Operations Manager · New Delhi, India
+    </div>
+  </div>
+</section>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Animated counters
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1800;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = entry.target.querySelectorAll('.stat-number');
+        nums.forEach(n => {
+          const text = n.textContent;
+          if (text.includes('+')) animateCounter(n, parseInt(text), '+');
+          else if (text.includes('%')) animateCounter(n, parseInt(text), '%');
+          else animateCounter(n, parseInt(text));
+        });
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsBar = document.querySelector('.stats-bar');
+  if (statsBar) statsObserver.observe(statsBar);
+</script>
+</body>
+</html>
